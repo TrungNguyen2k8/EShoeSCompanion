@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer telemetry radar arc (Electric Cyan) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,34 A28.3,28.3 0 0,1 74,34"
+        android:strokeWidth="3.2"
+        android:strokeColor="#00B0FF"
+        android:strokeLineCap="round" />
+    <!-- Inner GPS signal arc (Neon Green) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,41 A18.4,18.4 0 0,1 67,41"
+        android:strokeWidth="3.0"
+        android:strokeColor="#00E676"
+        android:strokeLineCap="round" />
+    <!-- Sporty shoe silhouette with smart sole accent -->
+    <path
+        android:fillColor="#F3F6FA"
+        android:pathData="M29,67 L29,55 C29,52 32,50 35,51 L46,54 L53,45 C54.5,43 57.5,43 59,45 L66,54 L76,57 C79,58 81,60.5 81,63.5 L81,67 Z" />
+    <!-- Smart LED / AI tracking midsole stripe -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M28,69 L82,69 C82,72.5 79.2,75 75.5,75 L34.5,75 C30.8,75 28,72.5 28,69 Z" />
+    <!-- SOS micro beacon dot -->
+    <path
+        android:fillColor="#FF1744"
+        android:pathData="M54,34 A3.5,3.5 0 1,1 53.99,34 Z" />
+</vector>
