@@ -175,13 +175,7 @@ class EShoeSViewModel(application: Application) : AndroidViewModel(application) 
 
     fun selectShoeLightMode(mode: ShoeLightMode) {
         val current = _uiState.value
-        if (mode == ShoeLightMode.SOS_FLASH) {
-            if (!current.sosState.isActive) {
-                triggerShoeSos()
-            }
-            return
-        }
-        if (current.sosState.isActive) return
+        if (mode == ShoeLightMode.SOS_FLASH || current.sosState.isActive) return
 
         val effective = resolveEffectiveShoeLightMode(
             selectedMode = mode,

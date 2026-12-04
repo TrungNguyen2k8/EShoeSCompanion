@@ -139,13 +139,15 @@ fun ShoeLightStatusTab(
                     }
                 }
 
-                // 5-State Light Tabs (wraps gracefully without truncation on 360dp-412dp widths)
+                // Selectable Light Mode Tabs (SOS Flash is reserved for the 3s Emergency SOS hold)
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    ShoeLightMode.entries.forEach { mode ->
+                    ShoeLightMode.entries
+                        .filter { it != ShoeLightMode.SOS_FLASH }
+                        .forEach { mode ->
                         val isSelected = mode == activeMode
                         val chipColor = accentColorForLightMode(mode)
                         val bgColor by animateColorAsState(

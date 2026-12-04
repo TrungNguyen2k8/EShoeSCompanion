@@ -13,11 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.GpsFixed
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,28 +34,24 @@ import com.eshoes.companion.ui.theme.NeonGreen
 import com.eshoes.companion.ui.theme.ObsidianBg
 import com.eshoes.companion.ui.theme.SurfaceCard
 import com.eshoes.companion.ui.theme.SurfaceCardBorder
-import com.eshoes.companion.ui.theme.TextPrimary
 import com.eshoes.companion.ui.theme.TextSecondary
 
 @Composable
 fun TelemetryCards(
     effectiveActivity: ActivityState,
-    pollingIntervalSeconds: Int,
     estimatedBatterySavedPercent: Int,
     modifier: Modifier = Modifier
 ) {
-    SmartGpsCard(
+    ActivityTelemetryCard(
         effectiveActivity = effectiveActivity,
-        pollingIntervalSeconds = pollingIntervalSeconds,
         estimatedBatterySavedPercent = estimatedBatterySavedPercent,
         modifier = modifier.fillMaxWidth()
     )
 }
 
 @Composable
-private fun SmartGpsCard(
+private fun ActivityTelemetryCard(
     effectiveActivity: ActivityState,
-    pollingIntervalSeconds: Int,
     estimatedBatterySavedPercent: Int,
     modifier: Modifier = Modifier
 ) {
@@ -107,78 +99,35 @@ private fun SmartGpsCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.GpsFixed,
-                            contentDescription = null,
-                            tint = accentColor,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Text(
-                            text = "SMART GPS",
-                            color = TextSecondary,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.7.sp
-                        )
-                    }
-
-                    Text(
-                        text = effectiveActivity.modeName,
-                        color = accentColor,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.Bottom,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.weight(1f)
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         Text(
-                            text = "${pollingIntervalSeconds}s",
+                            text = effectiveActivity.displayName,
                             color = accentColor,
-                            fontSize = 24.sp,
+                            fontSize = 18.sp,
+                            lineHeight = 20.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            lineHeight = 24.sp
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
-                        Column {
-                            Text(
-                                text = effectiveActivity.displayName,
-                                color = TextPrimary,
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = "Adaptive location updates",
-                                color = TextSecondary,
-                                fontSize = 9.5.sp,
-                                fontWeight = FontWeight.Medium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+                        Text(
+                            text = effectiveActivity.modeName,
+                            color = TextSecondary,
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
 
                     Column(

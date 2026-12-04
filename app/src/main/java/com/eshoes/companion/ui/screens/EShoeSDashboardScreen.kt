@@ -206,10 +206,9 @@ fun EShoeSDashboardContent(
                     }
                 }
 
-                // 4. Smart GPS Activity & Battery Telemetry Card
+                // 4. Activity & Battery Telemetry Card
                 TelemetryCards(
                     effectiveActivity = uiState.effectiveActivity,
-                    pollingIntervalSeconds = uiState.pollingIntervalSeconds,
                     estimatedBatterySavedPercent = uiState.estimatedBatterySavedPercent
                 )
 

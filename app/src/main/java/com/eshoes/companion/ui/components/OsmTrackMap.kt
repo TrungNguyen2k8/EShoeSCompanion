@@ -44,7 +44,6 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,7 +66,6 @@ import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polyline
-import java.util.Locale
 import kotlin.math.hypot
 
 private const val DEFAULT_MAP_ZOOM = 17.5
@@ -313,9 +311,8 @@ fun OsmTrackMap(
             }
         }
 
-        // Top-Left Floating Live Coordinate & Status Overlay
+        // Top-Left Floating Status Overlay
         LiveCoordinateOverlay(
-            latestFilteredPoint = latestFilteredPoint,
             isUsingSimulatedLocation = isUsingSimulatedLocation,
             isSosActive = isSosActive,
             modifier = Modifier
@@ -327,12 +324,11 @@ fun OsmTrackMap(
 
 @Composable
 private fun LiveCoordinateOverlay(
-    latestFilteredPoint: GpsPoint?,
     isUsingSimulatedLocation: Boolean,
     isSosActive: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val modeLabel = if (isUsingSimulatedLocation) "INDOOR LOCATION" else "LIVE GPS"
+    val modeLabel = if (isUsingSimulatedLocation) "INDOOR" else "LIVE"
     val modeColor = if (isUsingSimulatedLocation) ElectricCyan else NeonGreen
 
     Surface(
@@ -344,67 +340,41 @@ private fun LiveCoordinateOverlay(
             color = if (isSosActive) CrimsonRed.copy(alpha = 0.7f) else SurfaceCardBorder
         )
     ) {
-        Column(
+        Row(
             modifier = Modifier.padding(horizontal = 9.dp, vertical = 7.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(modeColor.copy(alpha = 0.18f))
+                    .border(0.8.dp, modeColor.copy(alpha = 0.55f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {
+                Text(
+                    text = modeLabel,
+                    color = modeColor,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.5.sp
+                )
+            }
+
+            if (isSosActive) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
-                        .background(modeColor.copy(alpha = 0.18f))
-                        .border(0.8.dp, modeColor.copy(alpha = 0.55f), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 5.dp, vertical = 1.5.dp)
+                        .background(CrimsonRed)
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        text = modeLabel,
-                        color = modeColor,
-                        fontSize = 8.5.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 0.5.sp
+                        text = "SOS ACTIVE",
+                        color = Color.White,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.ExtraBold
                     )
                 }
-
-                if (isSosActive) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(CrimsonRed)
-                            .padding(horizontal = 5.dp, vertical = 1.5.dp)
-                    ) {
-                        Text(
-                            text = "SOS ACTIVE",
-                            color = Color.White,
-                            fontSize = 8.5.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                    }
-                }
-            }
-
-            if (latestFilteredPoint != null) {
-                Text(
-                    text = String.format(
-                        Locale.US,
-                        "%.6f, %.6f",
-                        latestFilteredPoint.latitude,
-                        latestFilteredPoint.longitude
-                    ),
-                    color = TextPrimary,
-                    fontSize = 10.5.sp,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold
-                )
-            } else {
-                Text(
-                    text = "Acquiring GPS fix...",
-                    color = TextSecondary,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Medium
-                )
             }
         }
     }
